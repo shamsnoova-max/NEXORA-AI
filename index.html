@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI | Intelligence Beyond Data</title>
+<meta name="description" content="NEXORA AI turns scattered business data into clear decisions.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090B12;--bg2:#101421;--card:#151A29;--tx:#F4F5FA;--mu:#9299AA;--v:#9275FF;--c:#53D6E8;--line:rgba(244,245,250,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.num{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+h2{font-size:clamp(1.9rem,4vw,3rem);max-width:19ch;margin-bottom:16px}
+h3{font-size:1.2rem;margin-bottom:8px}
+p,small{color:var(--mu)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+section{padding:clamp(72px,10vw,128px) 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.btn{display:inline-flex;justify-content:center;padding:11px 20px;border:1px solid var(--line);border-radius:10px;font-weight:600;transition:.2s}
+.btn:hover{border-color:var(--v);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.pri{background:var(--v);border-color:var(--v);color:#090B12}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:9px;font:700 1.02rem Sora,sans-serif;letter-spacing:.04em}
+.links,.acts{display:flex;gap:28px;align-items:center}
+.links a{color:var(--mu);font-size:.92rem}.links a:hover{color:var(--tx)}
+.acts{gap:8px}
+#menu{display:none;font-size:1.5rem;width:44px;height:44px}
+.hero{background:radial-gradient(ellipse at 78% 30%,rgba(146,117,255,.17),transparent 55%)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center}
+.cols>*,.grid>*,.dash>*{min-width:0}
+.hero p{font-size:1.1rem;margin:24px 0 32px;max-width:48ch}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.num{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:600}
+.up{color:var(--c);font-size:.85rem}
+svg.chart{display:block;width:100%;height:190px;touch-action:pan-y}
+.note{border-left:2px solid var(--c);background:rgba(83,214,232,.06);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin-top:16px}
+.trust{padding:36px 0;text-align:center;border-block:1px solid var(--line)}
+.trust div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 52px;margin-top:12px;font:600 1.1rem Sora,sans-serif;color:#b9bfce}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.seg button{padding:6px 14px;border-radius:8px;color:var(--mu);font-size:.88rem}
+.seg button[aria-pressed=true]{background:#262d45;color:var(--tx)}
+.dash{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:40px}
+.metric{border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:8px}
+.bars i{flex:1;background:var(--v);border-radius:4px 4px 0 0;transition:height .5s}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px}
+.f{grid-column:span 3;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.f:nth-child(1),.f:nth-child(4){grid-column:span 4}
+.f:nth-child(2),.f:nth-child(3){grid-column:span 2}
+.viz{height:110px;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.viz svg{width:100%;height:100%}
+.node{padding:8px 10px;border:1px solid var(--v);border-radius:8px;font-size:.78rem}
+.wire{flex:1;border-top:1px dashed var(--mu)}
+.live{font:600 2.6rem Sora,sans-serif;color:var(--c)}
+.chips{flex-wrap:wrap;align-content:center}
+.chips span{border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:.85rem}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:44px;counter-reset:s}
+ol li{counter-increment:s;border-top:1px solid var(--line);padding-top:22px}
+ol li:before{content:counter(s);display:block;font:600 2.4rem Sora,sans-serif;color:var(--v);margin-bottom:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:var(--card);border-color:var(--v)}
+.plan ul{list-style:none;flex:1}.plan li:before{content:"✓  ";color:var(--c)}
+.faq{max-width:780px}
+.faq div{border-bottom:1px solid var(--line)}
+.faq button{width:100%;text-align:left;padding:22px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.faq button:after{content:"+";color:var(--v);font-size:1.4rem;line-height:1}
+.faq [aria-expanded=true]:after{content:"−"}
+.faq p{padding-bottom:22px}
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(146,117,255,.25),transparent 65%)}
+.cta h2{margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);width:min(360px,100% - 32px);background:var(--card);border:1px solid var(--v);border-radius:12px;padding:12px 16px;text-align:center;visibility:hidden;transition:.3s;z-index:30}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+.js .rv{opacity:0;transform:translateY(18px);transition:.6s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+#menu{display:block}
+.links,.acts{display:none}
+header.open nav{flex-wrap:wrap;height:auto;padding:13px 0}
+header.open .links,header.open .acts{display:flex;width:100%;flex-direction:column;align-items:stretch;gap:12px;padding-top:14px}
+.dash{grid-template-columns:1fr}
+.f.f{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#9275FF" stroke-width="3"><path d="M5 22V4l16 18V4"/></svg>NEXORA AI</a>
+<button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+<div class="links"><a href="#platform">Product</a><a href="#solutions">Solutions</a><a href="#faq">Resources</a><a href="#pricing">Pricing</a></div>
+<div class="acts"><button class="btn" data-msg="Sign-in is not connected in this portfolio demo.">Sign in</button><a class="btn pri" href="#pricing">Get Started</a></div>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap cols">
+<div>
+<h1>Turn Complex Data Into Clear Decisions.</h1>
+<p>Transform scattered information into actionable intelligence with an AI platform built for the next generation of businesses.</p>
+<div class="row"><a class="btn pri" href="#platform">Explore Platform</a><a class="btn" href="#how">See How It Works</a></div>
+<p><small>Intelligence Beyond Data.</small></p>
+</div>
+<div class="panel" aria-label="Sample analytics preview">
+<div class="top"><div><small>Forecast revenue, sample data</small><div class="num">$<span data-count="248">248</span>K</div></div><span class="up">▲ 18.4% vs last month</span></div>
+<svg class="chart" id="heroChart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Rising revenue trend"></svg>
+<div class="note">AI insight: renewals are driving most of this month’s growth. Prioritize accounts due in the next 30 days.</div>
+</div>
+</div>
+</section>
+
+<div class="trust"><div class="wrap"><small>Fictional company names, shown for design purposes</small><div><span>Northpeak</span><span>Veltrix</span><span>Orbital &amp; Co</span><span>Lumora</span><span>Kestrel Labs</span></div></div></div>
+
+<section id="platform">
+<div class="wrap rv">
+<h2>Your Data. One Intelligent Platform.</h2>
+<p>Switch views to see how one workspace answers different questions.</p>
+<div class="panel dash">
+<div>
+<div class="top"><div class="seg" id="tabs" aria-label="Dashboard view"><button aria-pressed="true">Revenue</button><button aria-pressed="false">Customers</button><button aria-pressed="false">Retention</button></div><div class="num" id="dValue"></div></div>
+<svg class="chart" id="dashChart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Activity graph"></svg>
+<div class="note" id="insight" aria-live="polite"></div>
+</div>
+<div>
+<div class="metric"><small>Forecast accuracy</small><div class="num"><span data-count="94">94</span>%</div></div>
+<div class="metric"><small>Reports automated</small><div class="num" data-count="1280">1280</div></div>
+<small>Weekly activity</small><div class="bars" id="bars"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="solutions" class="alt">
+<div class="wrap rv">
+<h2>Intelligence that moves work forward.</h2>
+<div class="grid">
+<article class="f"><div class="viz"><svg viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" stroke-width="3"><path d="M0 85L40 70L80 76L120 50L170 55" stroke="#9275FF"/><path d="M170 55L220 32L300 8" stroke="#53D6E8" stroke-dasharray="7 6"/></svg></div><h3>Predictive Analytics</h3><p>Forecast demand, revenue and risk so you can act before the quarter closes.</p></article>
+<article class="f"><div class="viz"><span class="node">Trigger</span><span class="wire"></span><span class="node">Act</span></div><h3>Intelligent Automation</h3><p>Turn repeat reporting and follow-ups into reliable workflows.</p></article>
+<article class="f"><div class="viz"><span class="live" id="live">1,842</span><small>events / min<br>simulated</small></div><h3>Real-time Insights</h3><p>Spot unusual changes while there’s still time to respond.</p></article>
+<article class="f"><div class="viz chips"><span>CRM</span><span>Billing</span><span>Warehouse</span><span>Support</span><span>Spreadsheets</span><span class="node">One shared model</span></div><h3>Unified Data Intelligence</h3><p>Bring separate sources together so every team reads the same numbers.</p></article>
+</div>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap rv">
+<h2>From raw data to your next move.</h2>
+<ol>
+<li><h3>Connect your data.</h3><p>Choose your sources and decide what each one can share.</p></li>
+<li><h3>Let AI analyze patterns.</h3><p>Models surface trends, outliers and likely drivers.</p></li>
+<li><h3>Make smarter decisions.</h3><p>Review the evidence, pick an action and track the result.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap rv">
+<h2>See the signal at any range.</h2>
+<div class="panel">
+<div class="top"><div class="seg" id="ranges" aria-label="Time range"><button aria-pressed="true">7D</button><button aria-pressed="false">30D</button><button aria-pressed="false">90D</button><button aria-pressed="false">1Y</button></div><div aria-live="polite" id="readout" class="up"></div></div>
+<svg class="chart" id="showChart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Interactive revenue chart"></svg>
+<small>Tap or hover the chart to inspect a point. Sample data.</small>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap rv">
+<h2>A plan for each stage.</h2>
+<p>Fictional example prices.</p>
+<div class="seg" id="billing"><button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly, save 20%</button></div>
+<div class="plans">
+<div class="plan"><h3>Starter</h3><div><span class="num" data-m="29" data-y="23">$29</span> <small>/ month</small></div><small class="bill">Billed monthly</small><ul><li>3 data sources</li><li>Core dashboards</li><li>Weekly insights</li></ul><button class="btn" data-msg="Starter selected. This is a demo, so nothing is charged.">Choose Starter</button></div>
+<div class="plan hot"><h3>Professional</h3><div><span class="num" data-m="99" data-y="79">$99</span> <small>/ month</small></div><small class="bill">Billed monthly</small><ul><li>20 data sources</li><li>Predictive analytics</li><li>Automated workflows</li></ul><button class="btn pri" data-msg="Professional selected. This is a demo, so nothing is charged.">Choose Professional</button></div>
+<div class="plan"><h3>Enterprise</h3><div><span class="num" data-m="299" data-y="239">$299</span> <small>/ month</small></div><small class="bill">Billed monthly</small><ul><li>Unlimited data sources</li><li>Custom access controls</li><li>Dedicated onboarding</li></ul><button class="btn" data-msg="Enterprise enquiry noted. No message was sent in this demo.">Contact sales</button></div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="alt">
+<div class="wrap faq rv">
+<h2>Questions, answered.</h2>
+<div><button aria-expanded="false">What is NEXORA AI?</button><p hidden>A concept analytics platform that combines business data and explains what deserves attention. It’s a portfolio project, not a live service.</p></div>
+<div><button aria-expanded="false">Do I need a data science team?</button><p hidden>The product is designed for business users, with plain-language insights beside each chart.</p></div>
+<div><button aria-expanded="false">Which data sources would it support?</button><p hidden>The concept covers CRMs, billing tools, warehouses, support desks and spreadsheets.</p></div>
+<div><button aria-expanded="false">Is any data collected on this site?</button><p hidden>This page has no forms or analytics code. It loads web fonts from Google Fonts.</p></div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap rv"><h2>Make Intelligence Your Competitive Advantage.</h2><a class="btn pri" href="#pricing">Get Started</a></div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<a class="logo" href="#top">NEXORA AI</a>
+<div class="row"><a href="#platform">Product</a><a href="#solutions">Solutions</a><a href="#faq">Resources</a><a href="#pricing">Pricing</a></div>
+<div class="row"><button data-msg="LinkedIn profile is a demo placeholder.">LinkedIn</button><button data-msg="X profile is a demo placeholder.">X</button><button data-msg="GitHub profile is a demo placeholder.">GitHub</button></div>
+<small>© 2026 NEXORA AI. Portfolio concept.</small>
+</div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function draw(svg,d){
+  const max=Math.max(...d)*1.1,min=Math.min(...d)*.8;
+  const pts=d.map((v,i)=>[i*600/(d.length-1),180-(v-min)/(max-min)*170]);
+  const line='M'+pts.map(p=>p.join(' ')).join('L');
+  svg.innerHTML=`<defs><linearGradient id="g${svg.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9275FF" stop-opacity=".35"/><stop offset="1" stop-color="#9275FF" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 50H600M0 110H600M0 170H600" stroke="#ffffff12"/>
+  <path d="${line}L600 190L0 190Z" fill="url(#g${svg.id})"/>
+  <path d="${line}" fill="none" stroke="#9275FF" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+  <path class="cur" stroke="#53D6E8" vector-effect="non-scaling-stroke"/>`;
+  return pts;
+}
+function group(id,fn){
+  const b=$$(id+' button');
+  b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));fn(i)});
+}
+draw($('#heroChart'),[120,138,131,160,154,182,196,190,221,248]);
+
+const views=[
+  ['$248K',[140,152,149,175,182,205,199,248],'Expansion revenue is rising. Review upgrade-ready accounts.',[45,62,58,80,72,95,88]],
+  ['8,420',[6100,6500,6900,7000,7600,7800,8100,8420],'Signups are strongest from referrals. Consider expanding that channel.',[70,55,82,64,90,40,35]],
+  ['91.6%',[86,87,86.5,88,89,90,90.4,91.6],'Retention improved, but new accounts still need onboarding support.',[60,66,70,75,73,84,92]]
+];
+function view(i){
+  const [val,data,text,bars]=views[i];
+  $('#dValue').textContent=val;
+  $('#insight').textContent='AI insight: '+text;
+  draw($('#dashChart'),data);
+  $$('#bars i').forEach((b,n)=>b.style.height=bars[n]+'%');
+}
+$('#bars').innerHTML='<i></i>'.repeat(7);
+view(0);group('#tabs',view);
+
+const sets=[
+  [['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[31,36,34,42,48,39,45]],
+  [['Day 1','Day 5','Day 10','Day 15','Day 20','Day 25','Day 30'],[150,172,165,194,211,230,248]],
+  [['Week 1','Week 3','Week 5','Week 7','Week 9','Week 11','Week 13'],[410,455,520,498,580,640,702]],
+  [['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],[120,134,128,151,166,160,184,197,190,218,231,248]]
+];
+const chart=$('#showChart');let set,pts;
+function point(i){
+  $('#readout').textContent=set[0][i]+': $'+set[1][i]+'K';
+  chart.querySelector('.cur').setAttribute('d',`M${pts[i][0]} 0V190`);
+}
+function range(n){set=sets[n];pts=draw(chart,set[1]);point(set[1].length-1)}
+function inspect(e){
+  const r=chart.getBoundingClientRect();
+  const i=Math.round((e.clientX-r.left)/r.width*(set[1].length-1));
+  point(Math.max(0,Math.min(i,set[1].length-1)));
+}
+chart.onpointermove=chart.onpointerdown=inspect;
+range(0);group('#ranges',range);
+
+group('#billing',i=>{
+  $$('[data-m]').forEach(p=>p.textContent='$'+(i?p.dataset.y:p.dataset.m));
+  $$('.bill').forEach(b=>b.textContent=i?'Billed yearly':'Billed monthly');
+});
+$$('.faq button').forEach(b=>b.onclick=()=>{
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open);b.nextElementSibling.hidden=!open;
+});
+const header=$('header'),menu=$('#menu');
+function setMenu(open){header.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'}
+menu.onclick=()=>setMenu(!header.classList.contains('open'));
+$$('header a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+let timer;
+$$('[data-msg]').forEach(b=>b.addEventListener('click',()=>{
+  const t=$('#toast');t.textContent=b.dataset.msg;t.classList.add('on');
+  clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),3000);
+}));
+setInterval(()=>$('#live').textContent=(1800+Math.floor(Math.random()*90)).toLocaleString('en-US'),2000);
+
+if('IntersectionObserver'in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;io.unobserve(el);
+    if(el.classList.contains('rv'))return el.classList.add('in');
+    const end=+el.dataset.count,start=performance.now();
+    (function step(now){
+      const p=Math.max(0,Math.min((now-start)/1200,1));
+      el.textContent=Math.round(end*p).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(step);
+    })(start);
+  }),{threshold:.05});
+  $$('.rv,[data-count]').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
